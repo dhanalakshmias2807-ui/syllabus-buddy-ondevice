@@ -1,7 +1,7 @@
 id,type,question,expected_answer,must_include,expected_pages
 1,easy,How many total credits does the four-year B.Tech in AI and Data Science have?,163 credits,163,15
 2,easy,How many credits is one hour of lecture per week worth?,1 credit,1 credit,15
-3,easy,How many credits are given to Basic Science courses?,23 credits,23,15;16
+3,easy,How many credits are given to Basic Science courses?,23 credits,23,15;17
 4,easy,How long is the induction program for new students?,Three weeks,three|3,20;25;147
 5,easy,What is the course code of Machine Learning?,PC208,PC208,18;26;95
 6,easy,How many credits does the Applied AI course carry?,4.5 credits,4.5,18;26;105

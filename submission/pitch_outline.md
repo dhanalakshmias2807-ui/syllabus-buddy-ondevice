@@ -12,15 +12,15 @@
 
 ### 0:20–1:20 Live demo (screen)
 1. Open the app (`streamlit run app.py`). Say: **"Let me turn the Wi-Fi off first."** (Really do it. This is your strongest moment.)
-2. Ask: *"How many credits does Applied AI carry?"* Show the answer **4.5 credits**, then click **"PDF page 105"** to show the proof.
-3. Ask a harder one: *"What grade does a student get for 85 marks?"*
+2. Ask: *"How many credits does Applied AI carry?"* Show the answer **4.5 credits**, then open the **"PDF page ..."** box under it to show the proof.
+3. Ask a harder one: *"What does the grade FR mean?"* (Answer: fail due to shortage of attendance, page 21.) Avoid the "85 marks" question: that one is a known failure.
 4. Ask a trick one: *"What is the tuition fee?"* It says **it could not find it**. "It doesn't make things up. It tells you when it doesn't know."
 
 ### 1:20–2:10 Why it matters to YOU (plain language)
 - **Privacy:** "Student data stays on your campus. This matters under India's new data protection law (DPDP)."
 - **Cost:** "No per-student cloud subscription. It runs on laptops you already own."
 - **Works offline:** "It works in exam halls and in rural campuses with weak internet."
-- **Honest:** "I tested it with 25 questions." Give the real numbers here: accuracy, how often it made things up, average seconds per answer.
+- **Honest:** "I tested it with 25 questions. It got **80% right**, and for questions that are NOT in the document it said 'not found' **every time**. It never made those up. It takes about 30 seconds per answer on this normal laptop, with no GPU."
 
 ### 2:10–2:40 What it could do for your campus
 - A student helpdesk for the syllabus, rules and exams.

@@ -1,0 +1,17 @@
+{
+  "run": "run1_bm25",
+  "model": "qwen2.5:3b",
+  "retrieval": "bm25",
+  "chunk_words": 250,
+  "top_k": 4,
+  "accuracy_all_%": 72,
+  "accuracy_easy_%": 70,
+  "accuracy_hard_%": 60,
+  "accuracy_not_in_doc_%": 100,
+  "made_up_count": 7,
+  "made_up_rate_%": 28,
+  "right_page_found_%": 85,
+  "avg_seconds": 39.79,
+  "peak_memory_mb": 3348,
+  "date": "2026-12-27 15:41"
+}

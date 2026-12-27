@@ -6,6 +6,8 @@ from evaluate import keyword_ok
 
 HERE = Path(__file__).parent
 rules = {q["id"]: q for q in csv.DictReader(open(HERE / "eval" / "questions.csv", encoding="utf-8"))}
+# my own hand check overrides the keyword check where it was wrong
+manual = {(m["run"], m["id"]): m for m in csv.DictReader(open(HERE / "eval" / "manual_review.csv", encoding="utf-8"))}
 for name in sys.argv[1:]:
     path = HERE / "results" / f"{name}.csv"
     rows = list(csv.DictReader(open(path, encoding="utf-8")))
@@ -15,6 +17,10 @@ for name in sys.argv[1:]:
             ok = refused
         else:
             ok = (not refused) and keyword_ok(r["answer"], rules[r["id"]]["must_include"])
+        r["manual_note"] = ""
+        if (name, r["id"]) in manual:
+            ok = bool(int(manual[(name, r["id"])]["correct"]))
+            r["manual_note"] = manual[(name, r["id"])]["note"]
         r["correct"], r["made_up"] = int(ok), int(not ok and not refused)
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)

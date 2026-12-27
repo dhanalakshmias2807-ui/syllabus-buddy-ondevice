@@ -41,7 +41,32 @@ The PDF is already in `data/` (public, from [aicte.gov.in](https://aicte.gov.in/
 
 ## Results (Part B)
 
-RESULTS_PLACEHOLDER
+Tested on my laptop (Intel Core i5-1334U, 16 GB RAM, **no GPU**) with **25 test questions**: 10 easy, 10 hard, and 5 whose answer is **not** in the document. Every answer was checked by a keyword rule and then **by hand** (`eval/manual_review.csv`).
+
+**The one change:** keyword search (BM25) → keyword **+ meaning** search (hybrid, with a local embedding model).
+
+| | Run 1: keyword (BM25) | Run 2: hybrid | Change |
+|---|---|---|---|
+| **Accuracy, all 25** | 72% | **80%** | +8 pts |
+| Easy (10) | 70% | **90%** | +20 pts |
+| Hard (10) | 60% | 60% | same |
+| Said "not found" for the 5 not-in-document questions | **100%** | **100%** | same |
+| Wrong or made-up answers (of 25) | 7 | **5** | −2 |
+| Right page found in top 4 passages | 85% | **90%** | +5 pts |
+| Average response time | 39.8 s | **34.1 s** | −5.7 s |
+| Peak memory (Ollama + Python) | **3.3 GB** | 4.2 GB | +0.8 GB (the embedding model) |
+
+**Made-up answers:** the assistant **never** invented an answer for the 5 trick questions (fees, JEE cut-off, salary, seats, dates). Its wrong answers happen on in-document questions, mostly when it misreads a **table**.
+
+**The 3 worst failures and what I'd fix** (details in `results/evaluation_sheet.xlsx`, sheet "3 worst failures"):
+
+1. **Grade for 85 marks (Q12).** It found the right page but misread the grade table, because tables turn into one long line of text. *Fix: read tables as rows with PyMuPDF `find_tables`.*
+2. **Semester V total credits (Q11).** Search never found the Semester V table. *Fix: one passage per semester table, with its heading attached.*
+3. **Applied AI lab datasets (Q16).** Hybrid search pulled in a similar page from another course, so the answer mixed up courses (run 1 was right). *Fix: put the course name at the start of every passage, and re-rank.*
+
+**Honest limits:** about 35 seconds per answer on a laptop CPU, which is fine for a demo but slow for many users. A laptop with a GPU, or a smaller model, would be faster. I scored only 25 questions, so each one is worth 4%.
+
+Re-run it yourself: `python evaluate.py --name run1_bm25 --retrieval bm25` and `python evaluate.py --name run2_hybrid --retrieval hybrid` (about 15 min each on a CPU), then `python rescore.py run1_bm25 run2_hybrid` and `python make_eval_sheet.py`.
 
 ## What is in this repo
 
@@ -50,9 +75,10 @@ RESULTS_PLACEHOLDER
 | `assistant.py` | The whole assistant: reads the PDF, splits it into passages, searches, asks the local model, returns the answer + pages |
 | `app.py` | Simple Streamlit web screen with "where this came from" boxes |
 | `evaluate.py` | Runs the 25 test questions and measures accuracy, time, memory and made-up answers |
+| `rescore.py`, `make_eval_sheet.py` | Apply my hand check and build `results/evaluation_sheet.xlsx` |
 | `eval/questions.csv` | My 25 test questions (10 easy, 10 hard, 5 not in the document) with expected answers and pages |
 | `results/` | The scored answers for each run (`*.csv`) and the summaries (`*_summary.json`) |
-| `universities/` | Part C: scored list of 25 private universities (see its own README) |
+| `universities/` | Part C: scored list of 25 private universities (`university_scoring_sheet.xlsx`, method in its own README) |
 | `submission/` | Notes on tools and time, the pitch outline and video talking points |
 
 ## How it works (simple version)

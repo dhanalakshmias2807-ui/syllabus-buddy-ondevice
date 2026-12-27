@@ -1,0 +1,17 @@
+{
+  "run": "run2_hybrid",
+  "model": "qwen2.5:3b",
+  "retrieval": "hybrid",
+  "chunk_words": 250,
+  "top_k": 4,
+  "accuracy_all_%": 80,
+  "accuracy_easy_%": 90,
+  "accuracy_hard_%": 60,
+  "accuracy_not_in_doc_%": 100,
+  "made_up_count": 5,
+  "made_up_rate_%": 20,
+  "right_page_found_%": 90,
+  "avg_seconds": 34.12,
+  "peak_memory_mb": 4179,
+  "date": "2026-12-27 16:00"
+}

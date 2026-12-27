@@ -17,7 +17,7 @@ So **don't read this**. Read it 3–4 times, then talk naturally. It's fine to l
 **3. The one thing I'm most proud of (40 sec)**
 - Pick ONE thing and talk about it simply:
   - **Option A, honesty in testing:** "I didn't just make it work. I tested it with 25 questions, including 5 trick questions that aren't in the document, to check if it makes things up."
-  - **Option B, the before/after:** "When I changed the search from keywords only to keywords plus meaning, accuracy went from X% to Y%." (fill in the real numbers)
+  - **Option B, the before/after:** "When I changed the search from keywords only to keywords plus meaning, accuracy went from 72% to 80%, and easy questions went from 70% to 90%."
   - **Option C, the university list:** "I didn't just pick the top-ranked universities. I looked for the ones that need an AI campus most."
 
 **4. Close (10 sec)**

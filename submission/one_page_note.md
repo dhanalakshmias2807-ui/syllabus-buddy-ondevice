@@ -13,11 +13,18 @@
 | **NIRF 2025 website (nirfindia.org)** | Public data for the university scoring (Part C) |
 | **AICTE website** | The public 157-page curriculum PDF |
 
-**I wrote myself:** the 25 test questions and their expected answers (from reading the PDF), the feature choices and weights for the university score, and the pitch.
+**What Claude drafted and I checked:** the 25 test questions (each checked against the PDF page), the feature weights for the university score, and the pitch outline. **What is only me:** both videos, and the final decisions on what to submit.
 
-## Time spent (about TIME_PLACEHOLDER hours, 27–28 Dec 2026)
+## Time spent (about 4 hours of work on 27 Dec 2026)
 
-TIME_TABLE_PLACEHOLDER
+| Part | Time |
+|---|---|
+| Setup (Ollama + models; slow download) | ~45 min |
+| Part A: build the assistant + web screen | ~45 min |
+| Part B: write 25 questions, 2 test runs (~15 min each), check every answer by hand | ~1 hr 15 min |
+| Part C: NIRF data + scoring | ~40 min |
+| README, notes, pitch prep | ~30 min |
+| Recording the 2 videos | (add yours) |
 
 ## What I would build in week one with you
 
