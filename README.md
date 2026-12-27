@@ -39,6 +39,18 @@ You need **Windows, macOS or Linux** with 8 GB+ RAM, Python 3.10+, and about 3 G
 
 The PDF is already in `data/` (public, from [aicte.gov.in](https://aicte.gov.in/sites/default/files/CS%20(AIDS).pdf)).
 
+## Extra: Teacher tools (added after the evaluation)
+
+The web screen has a second tab, **👩‍🏫 Teacher tools**. A teacher picks one of the 46 courses in the curriculum and gets:
+
+1. **Important topics**: the 8 to 10 topics that matter most, with one line on why.
+2. **Teaching plan**: a 12-week blueprint (topics, teaching method, class activity) with a revision week.
+3. **Question paper**: a 50-mark internal test (Part A 5 × 2, Part B any 4 of 5 × 10) plus a blueprint table (topic, marks, level).
+
+The code finds each course's own syllabus block in the PDF (and its pages), and the model works **only from that text**. For the plan and the paper, the code (not the model) builds the tables and sets the marks, so the totals are always right. Each one takes about 45 to 60 seconds on my laptop. From the command line: `python teacher_tools.py paper Machine Learning` (or `topics` / `plan`).
+
+These are **first drafts** for a teacher to check: I checked them by reading the outputs for a few courses, and they are not part of the 25-question score below.
+
 ## Results (Part B)
 
 Tested on my laptop (Intel Core i5-1334U, 16 GB RAM, **no GPU**) with **25 test questions**: 10 easy, 10 hard, and 5 whose answer is **not** in the document. Every answer was checked by a keyword rule and then **by hand** (`eval/manual_review.csv`).
@@ -73,7 +85,8 @@ Re-run it yourself: `python evaluate.py --name run1_bm25 --retrieval bm25` and `
 | File | What it does |
 |---|---|
 | `assistant.py` | The whole assistant: reads the PDF, splits it into passages, searches, asks the local model, returns the answer + pages |
-| `app.py` | Simple Streamlit web screen with "where this came from" boxes |
+| `app.py` | Simple Streamlit web screen: "Ask a question" (with "where this came from" boxes) and "Teacher tools" |
+| `teacher_tools.py` | Finds each course's syllabus and makes important topics, a 12-week teaching plan and a question paper |
 | `evaluate.py` | Runs the 25 test questions and measures accuracy, time, memory and made-up answers |
 | `rescore.py`, `make_eval_sheet.py` | Apply my hand check and build `results/evaluation_sheet.xlsx` |
 | `eval/questions.csv` | My 25 test questions (10 easy, 10 hard, 5 not in the document) with expected answers and pages |
