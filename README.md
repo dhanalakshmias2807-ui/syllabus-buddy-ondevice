@@ -39,6 +39,10 @@ You need **Windows, macOS or Linux** with 8 GB+ RAM, Python 3.10+, and about 3 G
 
 The PDF is already in `data/` (public, from [aicte.gov.in](https://aicte.gov.in/sites/default/files/CS%20(AIDS).pdf)).
 
+## Extra: use your own PDF
+
+In the web screen's left sidebar, **Upload your own PDF** (for example a college's rule book or exam notice). It is saved only in `data/uploads/` on your laptop (git-ignored) and read the same way; nothing goes to the internet. Remove the upload to go back to the AICTE curriculum. I tested it with another PDF: it answered a deadline question with the right page and said "not found" for something the PDF did not contain. Teacher tools need a syllabus PDF with "Course Code / Course Title" blocks.
+
 ## Extra: Teacher tools (added after the evaluation)
 
 The web screen has a second tab, **👩‍🏫 Teacher tools**. A teacher picks one of the 46 courses in the curriculum and gets:

@@ -99,8 +99,12 @@ def cosine(a, b):
 
 
 class Assistant:
-    def __init__(self, pdf=DEFAULT_PDF, model="qwen2.5:3b", retrieval="bm25", top_k=4, chunk_words=250, overlap=50):
+    def __init__(self, pdf=DEFAULT_PDF, model="qwen2.5:3b", retrieval="bm25", top_k=4, chunk_words=250, overlap=50,
+                 doc_name=None):
         self.model, self.retrieval, self.top_k = model, retrieval, top_k
+        # doc_name: a short name for an uploaded document; None = the AICTE curriculum (used in the evaluation)
+        self.about = f"the document '{doc_name}'" if doc_name else \
+            "the AICTE Model Curriculum for B.Tech CSE (AI & Data Science)"
         self.chunks = load_chunks(pdf, chunk_words, overlap)
         self.bm25 = BM25(self.chunks)
         if retrieval == "hybrid":
@@ -131,7 +135,7 @@ class Assistant:
         hits = self.search(question)
         context = "\n\n".join(f"[Page {c.page}]\n{c.text}" for c in hits)
         system = (
-            "You answer questions about the AICTE Model Curriculum for B.Tech CSE (AI & Data Science). "
+            f"You answer questions about {self.about}. "
             "Use ONLY the passages given. Keep the answer short (1-4 sentences). "
             "After each fact, write the page in brackets, like (Page 23). "
             f"If the passages do not contain the answer, reply exactly: {NOT_FOUND}"
