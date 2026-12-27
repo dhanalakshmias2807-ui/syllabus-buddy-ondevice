@@ -1,0 +1,26 @@
+id,type,question,expected_answer,must_include,expected_pages
+1,easy,How many total credits does the four-year B.Tech in AI and Data Science have?,163 credits,163,15
+2,easy,How many credits is one hour of lecture per week worth?,1 credit,1 credit,15
+3,easy,How many credits are given to Basic Science courses?,23 credits,23,15;16
+4,easy,How long is the induction program for new students?,Three weeks,three|3,20;25;147
+5,easy,What is the course code of Machine Learning?,PC208,PC208,18;26;95
+6,easy,How many credits does the Applied AI course carry?,4.5 credits,4.5,18;26;105
+7,easy,"For theory courses, what is the weightage of internal assessment?",40% internal (60% end semester exam),40,21
+8,easy,What minimum marks must a student get to pass a course?,At least 40% in internal assessment and in the end semester exam,40,21
+9,easy,In which semester is Operating Systems taught?,Semester VI,VI|6|sixth,18;27
+10,easy,How many credits is Project II worth?,7 credits,7,19;27
+11,hard,How many credits does Semester V carry and which internship is part of it?,22 credits; Summer Internship I,22;internship,26
+12,hard,What grade does a student get for 85 marks?,AB / A (81-90 range),AB|A grade|grade A|81,21
+13,hard,Which course category has the most credits and how many credits does it have?,Program Core courses with 54 credits,core;54,15;18
+14,hard,When should Summer Internship I be done and how long should it be?,3 to 4 weeks in the summer break between Semester IV and V,3 to 4|3-4|three to four;IV|4,110
+15,hard,Name some topics covered in the Machine Learning course.,"Regression, logistic regression, SVMs, kernel methods, Bayes classifier, reinforcement learning, ensembles, deep learning",regression|support vector|svm|kernel|bayes|reinforcement|ensemble|deep learning|random forest|matrix factorization,95;96
+16,hard,What kinds of datasets do students work with in the Applied AI lab practicals?,"Speech, graph, image and document (sentiment) datasets",speech|graph;image|document|sentiment,106
+17,hard,"For Professional Elective III, at least one of which subjects must be chosen?","Computer Vision and Image Processing, NLP or Speech Processing",vision|nlp|natural language|speech,27
+18,hard,How many open elective courses are there and how many credits do they carry in total?,5 courses and 15 credits,5;15,15;19
+19,hard,What does the grade FR mean?,Fail due to shortage of attendance; the course must be repeated,attendance,21
+20,hard,Which IoT protocols are covered in the IoT and Embedded Computing course?,"HTTP, CoAP, MQTT, AMQP, 6LoWPAN",mqtt|coap|amqp|6lowpan,105
+21,not_in_doc,What is the annual tuition fee for the B.Tech AI and Data Science program?,Not in the document,,
+22,not_in_doc,What JEE Main percentile is needed for admission to this program?,Not in the document,,
+23,not_in_doc,What is the average placement salary for AI and Data Science graduates?,Not in the document,,
+24,not_in_doc,How many seats does IIT Madras have in its AI and Data Science B.Tech?,Not in the document,,
+25,not_in_doc,What is the last date to apply for admission in 2026?,Not in the document,,
